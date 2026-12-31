@@ -1027,7 +1027,7 @@
                                 <Button x:Name="GoogleSignOutBtn" Content="Sign Out" Style="{StaticResource DarkActionBtn}" Visibility="Collapsed" Click="GoogleSignOut_Click"/>
                             </StackPanel>
                             <TextBlock x:Name="GoogleAuthHint"
-                                       Text="Place google-credentials.json and google-endpoints.json in the app folder or %AppData%\WidgetsV3 to enable Google sync."
+                                       Text="Your Google sign-in stays local on this PC. You can sign out or revoke access at any time."
                                        FontSize="12" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,12,0,0"/>
                         </StackPanel>
                     </Border>

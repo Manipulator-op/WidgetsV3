@@ -90,7 +90,16 @@ namespace WidgetsV3
                     File.Delete(TokenPath);
             }
             catch { }
+
+            try
+            {
+                if (Directory.Exists(GooglePhotosCacheDir))
+                    Directory.Delete(GooglePhotosCacheDir, recursive: true);
+            }
+            catch { }
+
             AuthChanged?.Invoke();
+            ConfigService.NotifyPhotosChanged();
         }
 
         private sealed class ClientCredentials
