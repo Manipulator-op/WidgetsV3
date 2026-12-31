@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Product>SnapIsle</Product>
+    <ApplicationIcon>Assets\SnapIsle.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\SnapIsle.ico" />
+    <Resource Include="Assets\SnapIsle.png" />
+    <None Include="google-endpoints.json" Condition="Exists('google-endpoints.json')" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="google-credentials.json" Condition="Exists('google-credentials.json')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,136 @@
+<local:DesktopWidgetWindow x:Class="WidgetsV3.ScreenTimeWindow"
+                           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                           xmlns:local="clr-namespace:WidgetsV3"
+                           Title="Screen Time"
+                           Width="312"
+                           Height="360"
+                           MinWidth="260"
+                           MinHeight="300"
+                           MaxWidth="480"
+                           MaxHeight="520">
+
+    <Grid>
+        <Border x:Name="CardBorder"
+                CornerRadius="26"
+                Background="#E6111316"
+                BorderBrush="#24FFFFFF"
+                BorderThickness="1"
+                Padding="20,18,20,18"
+                Cursor="SizeAll"
+                MouseLeftButtonDown="Header_MouseLeftButtonDown">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Subtle Header -->
+                <TextBlock x:Name="TitleText"
+                           Grid.Row="0"
+                           Text="Screen Time"
+                           Foreground="#9CA3AF"
+                           FontFamily="Segoe UI Variable Text, Segoe UI"
+                           FontSize="12.5"
+                           FontWeight="Medium"
+                           Margin="0,0,0,1"/>
+
+                <!-- Hero Usage Timer -->
+                <TextBlock x:Name="TotalTimeText"
+                           Grid.Row="1"
+                           Text="0m"
+                           Foreground="White"
+                           FontFamily="Segoe UI Variable Display, Segoe UI"
+                           FontSize="36"
+                           FontWeight="Normal"
+                           Typography.NumeralAlignment="Tabular"
+                           Margin="-1,0,0,12"/>
+
+                <!-- Hourly Stacked Bar Chart with Gridlines & Axis Labels -->
+                <Grid Grid.Row="2" MinHeight="96" Margin="0,0,0,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Chart Plot Area -->
+                    <Grid Grid.Row="0" Grid.Column="0" Margin="0,4,6,0">
+                        <!-- Horizontal Guide Lines -->
+                        <Grid IsHitTestVisible="False">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Height="1" Background="#16FFFFFF" VerticalAlignment="Top"/>
+                            <Border Grid.Row="1" Height="1" Background="#16FFFFFF" VerticalAlignment="Top"/>
+                            <Border Grid.Row="2" Height="1" Background="#1EFFFFFF" VerticalAlignment="Bottom"/>
+                        </Grid>
+
+                        <!-- Subtle Vertical Quarter Dividers -->
+                        <UniformGrid Columns="4" IsHitTestVisible="False">
+                            <Border BorderBrush="#12FFFFFF" BorderThickness="0,0,1,0"/>
+                            <Border BorderBrush="#12FFFFFF" BorderThickness="0,0,1,0"/>
+                            <Border BorderBrush="#12FFFFFF" BorderThickness="0,0,1,0"/>
+                            <Border/>
+                        </UniformGrid>
+
+                        <!-- 12 Stacked Vertical Bars -->
+                        <UniformGrid x:Name="HourlyBarsGrid" Columns="12" Margin="2,0,2,1"/>
+                    </Grid>
+
+                    <!-- Right Y-Axis Scale Labels (e.g. 60m / 30m) -->
+                    <Grid Grid.Row="0" Grid.Column="1" Margin="2,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Name="YAxisTopLabel"
+                                   Grid.Row="0"
+                                   Text="60m"
+                                   Foreground="#6B7280"
+                                   FontSize="10.5"
+                                   VerticalAlignment="Top"
+                                   Margin="0,-2,0,0"/>
+                        <TextBlock x:Name="YAxisMidLabel"
+                                   Grid.Row="1"
+                                   Text="30m"
+                                   Foreground="#6B7280"
+                                   FontSize="10.5"
+                                   VerticalAlignment="Top"
+                                   Margin="0,-4,0,0"/>
+                    </Grid>
+
+                    <!-- Bottom X-Axis Time Labels -->
+                    <UniformGrid Grid.Row="1" Grid.Column="0" Columns="4" Margin="2,5,6,0">
+                        <TextBlock Text="12 AM" Foreground="#6B7280" FontSize="10"/>
+                        <TextBlock Text="6 AM" Foreground="#6B7280" FontSize="10"/>
+                        <TextBlock Text="12 PM" Foreground="#6B7280" FontSize="10"/>
+                        <TextBlock Text="6 PM" Foreground="#6B7280" FontSize="10"/>
+                    </UniformGrid>
+                </Grid>
+
+                <!-- Subtle Divider -->
+                <Border Grid.Row="3" Height="1" Background="#16FFFFFF" Margin="0,2,0,12"/>
+
+                <!-- Top 3 Tracked Apps List -->
+                <StackPanel x:Name="TopAppsPanel" Grid.Row="4"/>
+            </Grid>
+        </Border>
+
+        <!-- Edge & Hover-Only Corner Resize Grips -->
+        <Thumb HorizontalAlignment="Right" VerticalAlignment="Stretch" Width="7" Margin="0,14,0,22" Cursor="SizeWE" Opacity="0"
+               DragDelta="RightThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+        <Thumb HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="7" Margin="14,0,22,0" Cursor="SizeNS" Opacity="0"
+               DragDelta="BottomThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+        <Thumb Style="{StaticResource CornerResizeGrip}"
+               DragDelta="CornerThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+    </Grid>
+</local:DesktopWidgetWindow>

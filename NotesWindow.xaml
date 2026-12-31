@@ -1,0 +1,175 @@
+<local:DesktopWidgetWindow x:Class="WidgetsV3.NotesWindow"
+                           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                           xmlns:local="clr-namespace:WidgetsV3"
+                           Title="Quick Notes"
+                           Width="280"
+                           Height="240"
+                           MinWidth="220"
+                           MinHeight="170"
+                           MaxWidth="520"
+                           MaxHeight="560">
+
+    <Window.Resources>
+        <Style x:Key="NoteModeBtn" TargetType="Button">
+            <Setter Property="Background" Value="#14FFFFFF"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#28FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border x:Name="CardBorder"
+                CornerRadius="22"
+                Background="#8F121622"
+                BorderBrush="#38FFFFFF"
+                BorderThickness="1"
+                Padding="15,13">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Draggable Header -->
+                <Grid Grid.Row="0" Background="Transparent" Cursor="SizeAll" Margin="0,0,0,9" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H15L21,15V5C21,3.89 20.1,3 19,3M14,19.5V14H19.5L14,19.5Z"
+                              Fill="#FBBF24" Width="13" Height="13" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                        <TextBlock x:Name="TitleText"
+                                   Text="Quick Notes"
+                                   Foreground="White"
+                                   FontFamily="Segoe UI Variable Text, Segoe UI"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="Alt+N"
+                                   Foreground="#64748B"
+                                   FontSize="10"
+                                   VerticalAlignment="Center"
+                                   Margin="7,1,0,0"/>
+                    </StackPanel>
+
+                    <Button x:Name="ModeToggleBtn"
+                            Grid.Column="1"
+                            Content="Checklist"
+                            Style="{StaticResource NoteModeBtn}"
+                            ToolTip="Switch between freehand notes and checklist"
+                            Click="ModeToggle_Click"/>
+                </Grid>
+
+                <!-- FREEHAND NOTE MODE -->
+                <Grid x:Name="NoteModeGrid" Grid.Row="1">
+                    <TextBox x:Name="NotesBox"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="White"
+                             CaretBrush="#38BDF8"
+                             FontFamily="Segoe UI Variable Text, Segoe UI"
+                             FontSize="13"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Hidden"
+                             TextChanged="NotesBox_TextChanged"/>
+                    <TextBlock Text="Jot down a quick thought..."
+                               Foreground="#64748B"
+                               FontSize="12.5"
+                               Margin="2,1,0,0"
+                               IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=NotesBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+
+                <!-- CHECKLIST MODE -->
+                <Grid x:Name="ChecklistModeGrid" Grid.Row="1" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="ChecklistPanel"/>
+                    </ScrollViewer>
+
+                    <Grid Grid.Row="1" Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="#14FFFFFF" BorderBrush="#24FFFFFF" BorderThickness="1" CornerRadius="8" Margin="0,0,6,0">
+                            <Grid>
+                                <TextBox x:Name="NewItemInput"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="White"
+                                         CaretBrush="#38BDF8"
+                                         FontSize="12"
+                                         Padding="8,5"
+                                         KeyDown="NewItemInput_KeyDown"/>
+                                <TextBlock Text="Add item..."
+                                           Foreground="#64748B"
+                                           FontSize="11.5"
+                                           Margin="9,5,0,0"
+                                           IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, ElementName=NewItemInput}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+
+                        <Button Grid.Column="1" Content="+" Style="{StaticResource NoteModeBtn}" Padding="10,4" Click="AddChecklistItem_Click"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Resize Grips -->
+        <Thumb HorizontalAlignment="Right" VerticalAlignment="Stretch" Width="7" Margin="0,14,0,22" Cursor="SizeWE" Opacity="0"
+               DragDelta="RightThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+        <Thumb HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="7" Margin="14,0,22,0" Cursor="SizeNS" Opacity="0"
+               DragDelta="BottomThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+        <Thumb Style="{StaticResource CornerResizeGrip}"
+               DragDelta="CornerThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+    </Grid>
+</local:DesktopWidgetWindow>

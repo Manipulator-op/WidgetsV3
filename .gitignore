@@ -1,0 +1,20 @@
+# Build artifacts & compiled binaries (upload these to GitHub Releases instead)
+bin/
+obj/
+release/
+publish-test/
+*.zip
+*.exe
+*.pdb
+
+# Private OAuth client secret — NEVER commit this to a public GitHub repo
+google-credentials.json
+google-token.json
+
+# IDE & OS clutter
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+.DS_Store

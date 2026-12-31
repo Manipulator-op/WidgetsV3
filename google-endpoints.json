@@ -1,0 +1,9 @@
+{
+  "redirect_uri": "http://127.0.0.1:42813/callback",
+  "scopes": "https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/tasks https://www.googleapis.com/auth/photospicker.mediaitems.readonly",
+  "calendar_events_url": "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+  "task_lists_url": "https://tasks.googleapis.com/tasks/v1/users/@me/lists?maxResults=20",
+  "tasks_base_url": "https://tasks.googleapis.com/tasks/v1/lists/",
+  "photos_sessions_url": "https://photospicker.googleapis.com/v1/sessions",
+  "photos_media_items_url": "https://photospicker.googleapis.com/v1/mediaItems"
+}

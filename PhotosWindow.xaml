@@ -1,0 +1,144 @@
+<local:DesktopWidgetWindow x:Class="WidgetsV3.PhotosWindow"
+                           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                           xmlns:local="clr-namespace:WidgetsV3"
+                           Title="Photos"
+                           Width="280"
+                           Height="280"
+                           MinWidth="160"
+                           MinHeight="160"
+                           MaxWidth="800"
+                           MaxHeight="800">
+
+    <Grid>
+        <Border x:Name="CardBorder"
+                CornerRadius="22"
+                Background="#8F121622"
+                BorderBrush="#38FFFFFF"
+                BorderThickness="1"
+                ClipToBounds="True"
+                Cursor="SizeAll"
+                MouseLeftButtonDown="Card_MouseLeftButtonDown"
+                MouseEnter="Card_MouseEnter"
+                MouseLeave="Card_MouseLeave">
+            <Grid x:Name="PhotoClipContainer" SizeChanged="PhotoClipContainer_SizeChanged">
+                <!-- Soft ambient blurred backdrop so any aspect ratio looks full & framed -->
+                <Image x:Name="PhotoBackdropImage"
+                       Stretch="UniformToFill"
+                       Opacity="0.32"
+                       CacheMode="BitmapCache"
+                       IsHitTestVisible="False"
+                       Visibility="Collapsed">
+                    <Image.Effect>
+                        <BlurEffect Radius="26"/>
+                    </Image.Effect>
+                </Image>
+
+                <!-- Full uncropped photo (fits any size & aspect ratio in one view) -->
+                <Image x:Name="PhotoImage"
+                       Stretch="Uniform"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       Visibility="Collapsed"/>
+
+                <!-- Empty State -->
+                <StackPanel x:Name="EmptyState"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Margin="20">
+                    <Path Data="M8.5,13.5L11,16.5L14.5,12L19,18H5M21,19V5C21,3.89 20.1,3 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z"
+                          Fill="#94A3B8"
+                          Width="30" Height="30"
+                          Stretch="Uniform"
+                          HorizontalAlignment="Center"
+                          Margin="0,0,0,10"/>
+                    <TextBlock x:Name="EmptyTitleText"
+                               Text="No photos selected"
+                               Foreground="White"
+                               FontFamily="Segoe UI Variable Text, Segoe UI"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="EmptyHintText"
+                               Text="Pick an image, folder, or Google Photos in Control Center"
+                               Foreground="#B8FFFFFF"
+                               FontFamily="Segoe UI Variable Text, Segoe UI"
+                               FontSize="11.5"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,12"/>
+                    <Button Content="Open Control Center"
+                            Style="{StaticResource AccentPillButton}"
+                            Click="OpenControlCenter_Click"
+                            HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Left & Right Edge Click Zones (Arrows appear only on hovered side) -->
+                <Grid x:Name="EdgeNavOverlay" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="0.28*"/>
+                        <ColumnDefinition Width="0.44*"/>
+                        <ColumnDefinition Width="0.28*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Edge Zone -->
+                    <Grid x:Name="LeftNavZone"
+                          Grid.Column="0"
+                          Background="#01000000"
+                          Cursor="Hand"
+                          MouseEnter="LeftNavZone_MouseEnter"
+                          MouseLeave="LeftNavZone_MouseLeave"
+                          MouseLeftButtonDown="LeftNavZone_Click">
+                        <Border x:Name="LeftNavVisual" Opacity="0" IsHitTestVisible="False">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                    <GradientStop Color="#88000000" Offset="0"/>
+                                    <GradientStop Color="#00000000" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Path Data="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"
+                                  Fill="White"
+                                  Width="18" Height="18"
+                                  Stretch="Uniform"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Margin="10,0,0,0"/>
+                        </Border>
+                    </Grid>
+
+                    <!-- Right Edge Zone -->
+                    <Grid x:Name="RightNavZone"
+                          Grid.Column="2"
+                          Background="#01000000"
+                          Cursor="Hand"
+                          MouseEnter="RightNavZone_MouseEnter"
+                          MouseLeave="RightNavZone_MouseLeave"
+                          MouseLeftButtonDown="RightNavZone_Click">
+                        <Border x:Name="RightNavVisual" Opacity="0" IsHitTestVisible="False">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="1,0.5" EndPoint="0,0.5">
+                                    <GradientStop Color="#88000000" Offset="0"/>
+                                    <GradientStop Color="#00000000" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Path Data="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"
+                                  Fill="White"
+                                  Width="18" Height="18"
+                                  Stretch="Uniform"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,10,0"/>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Edge & Hover-Only Corner Resize Grips -->
+        <Thumb HorizontalAlignment="Right" VerticalAlignment="Stretch" Width="7" Margin="0,14,0,22" Cursor="SizeWE" Opacity="0"
+               DragDelta="RightThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+        <Thumb HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="7" Margin="14,0,22,0" Cursor="SizeNS" Opacity="0"
+               DragDelta="BottomThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+        <Thumb Style="{StaticResource CornerResizeGrip}"
+               DragDelta="CornerThumb_DragDelta" DragCompleted="Thumb_DragCompleted"/>
+    </Grid>
+</local:DesktopWidgetWindow>
