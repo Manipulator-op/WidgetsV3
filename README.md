@@ -9,10 +9,11 @@
 - **Control Center** — Native Windows 11 Mica styling, 7-day Screen Time analytics, and one-click widget management.
 
 ## Download & Install (Windows 10 / 11)
-1. Go to the **[Releases](../../releases/latest)** page and download the latest `SnapIsle-win-x64.zip`.
+1. Go to the **[Releases](../../releases/latest)** page and download **`SnapIsle-v1.0.0-win-x64.zip`**.
 2. Extract the entire ZIP folder to a location on your PC (e.g., `Documents\SnapIsle`).
-3. Double-click `WidgetsV3.exe` to launch SnapIsle.
-   - *Note*: Because this is an independent unsigned app, Windows SmartScreen may show *"Windows protected your PC"* on first launch. Click **More info → Run anyway**.
+3. Double-click `WidgetsV3.exe` to launch **SnapIsle**.
+   - *Windows SmartScreen*: Because this is an independent unsigned app, click **More info → Run anyway** on first launch.
+   - *Google Sign-In (optional)*: If Google shows *"Google hasn't verified this app"* while connecting Calendar/Tasks/Photos, click **Advanced → Go to SnapIsle (unsafe)** to continue.
 4. Right-click the **SnapIsle** icon in your system tray anytime to open the Control Center, toggle Smart Notch, or quit.
 
 ## Building from Source
