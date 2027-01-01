@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 $releaseDir = ".\release"
-$zipPath = ".\SnapIsle-v1.0.0-win-x64.zip"
+$zipPath = ".\SnapIsle-v2.0.0-win-x64.zip"
 
 if (Test-Path $releaseDir) { Remove-Item $releaseDir -Recurse -Force }
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
