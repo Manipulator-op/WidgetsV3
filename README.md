@@ -31,3 +31,5 @@ dotnet run
 2. Enable the **Google Calendar API**, **Google Tasks API**, and **Google Photos Picker API**.
 3. Save your downloaded OAuth credentials as `google-credentials.json` in the project root folder (next to `google-endpoints.json`).
 4. Run `dotnet run` and sign in via **Control Center → Google**.
+
+credits for testing Divyansh Galar
