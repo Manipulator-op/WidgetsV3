@@ -160,9 +160,14 @@ namespace WidgetsV3
             if (msg == WM_WINDOWPOSCHANGING)
             {
                 var pos = Marshal.PtrToStructure<WINDOWPOS>(lParam);
-                pos.hwndInsertAfter = HWND_BOTTOM;
-                pos.flags &= ~SWP_NOZORDER;
-                Marshal.StructureToPtr(pos, lParam, true);
+                // Only force HWND_BOTTOM when Z-order is actually changing.
+                // Leaving pure position updates (SWP_NOZORDER) untouched prevents
+                // DWM from dipping the widget behind the desktop host while dragging.
+                if ((pos.flags & SWP_NOZORDER) == 0)
+                {
+                    pos.hwndInsertAfter = HWND_BOTTOM;
+                    Marshal.StructureToPtr(pos, lParam, true);
+                }
             }
             return IntPtr.Zero;
         }

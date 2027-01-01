@@ -5,6 +5,7 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -54,6 +55,13 @@ namespace WidgetsV3
             bool isStartupLaunch = Array.Exists(e.Args, a => a.Equals("--startup", StringComparison.OrdinalIgnoreCase));
             if (!isStartupLaunch)
                 ShowControlCenter();
+
+            // Quietly check GitHub Releases a few seconds after startup
+            _ = Task.Run(async () =>
+            {
+                await Task.Delay(5000);
+                await UpdateService.CheckForUpdatesAsync(manual: false);
+            });
         }
 
         public void SetWidgetEnabled(string widgetId, bool enabled, bool save = true)
@@ -234,6 +242,7 @@ namespace WidgetsV3
                 bool isOn = _smartNotch != null;
                 SetWidgetEnabled("smartnotch", !isOn);
             });
+            AddTrayItem(menu, "Check for Updates", (_, _) => _ = UpdateService.CheckForUpdatesAsync(manual: true));
             menu.Items.Add(new Forms.ToolStripSeparator());
             AddTrayItem(menu, "Quit", (_, _) => QuitApp());
 
@@ -442,7 +451,7 @@ namespace WidgetsV3
             catch { }
         }
 
-        private void QuitApp()
+        public void QuitApp()
         {
             IsExiting = true;
             ScreenTimeService.Flush();

@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -12,6 +13,18 @@ namespace WidgetsV3
         protected double DefaultLeft { get; }
         protected double DefaultTop { get; }
         public bool AllowClose { get; set; }
+
+        private bool _isDragging;
+        private bool _dragMoved;
+        private Point _dragStartCursorDip;
+        private double _dragStartLeft;
+        private double _dragStartTop;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct POINT { public int X; public int Y; }
+
+        [DllImport("user32.dll")]
+        private static extern bool GetCursorPos(out POINT lpPoint);
 
         public DesktopWidgetWindow(string widgetId, double defaultLeft, double defaultTop)
         {
@@ -90,16 +103,86 @@ namespace WidgetsV3
             SavePosition();
         }
 
+        private Point GetCursorPositionDip()
+        {
+            if (!GetCursorPos(out var pt))
+                return new Point(Left, Top);
+
+            var source = PresentationSource.FromVisual(this);
+            if (source?.CompositionTarget != null)
+            {
+                var m = source.CompositionTarget.TransformFromDevice;
+                return m.Transform(new Point(pt.X, pt.Y));
+            }
+            return new Point(pt.X, pt.Y);
+        }
+
         protected void DragWidget(MouseButtonEventArgs e)
         {
             if (e.LeftButton != MouseButtonState.Pressed) return;
-            try
+            _isDragging = true;
+            _dragMoved = false;
+            _dragStartCursorDip = GetCursorPositionDip();
+            _dragStartLeft = Left;
+            _dragStartTop = Top;
+            Mouse.Capture(this);
+            e.Handled = true;
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (!_isDragging) return;
+
+            if (e.LeftButton != MouseButtonState.Pressed)
             {
-                DragMove();
+                EndDrag();
+                return;
+            }
+
+            var cur = GetCursorPositionDip();
+            double dx = cur.X - _dragStartCursorDip.X;
+            double dy = cur.Y - _dragStartCursorDip.Y;
+
+            if (!_dragMoved && (Math.Abs(dx) > 1.5 || Math.Abs(dy) > 1.5))
+                _dragMoved = true;
+
+            if (_dragMoved)
+            {
+                Left = _dragStartLeft + dx;
+                Top = _dragStartTop + dy;
+            }
+        }
+
+        protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+        {
+            base.OnMouseLeftButtonUp(e);
+            if (_isDragging)
+            {
+                EndDrag();
+                e.Handled = true;
+            }
+        }
+
+        protected override void OnLostMouseCapture(MouseEventArgs e)
+        {
+            base.OnLostMouseCapture(e);
+            if (_isDragging)
+                EndDrag();
+        }
+
+        private void EndDrag()
+        {
+            if (!_isDragging) return;
+            _isDragging = false;
+            if (Mouse.Captured == this)
+                Mouse.Capture(null);
+
+            if (_dragMoved)
+            {
                 ApplySnapAlignment();
                 SavePosition();
             }
-            catch { }
         }
 
         private void ApplySnapAlignment()
